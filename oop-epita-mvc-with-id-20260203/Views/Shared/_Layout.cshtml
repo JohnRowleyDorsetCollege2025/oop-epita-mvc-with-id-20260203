@@ -1,4 +1,5 @@
 ﻿@using Microsoft.AspNetCore.Identity
+@using oop_epita_mvc_with_id_20260203.Data
 @inject SignInManager<IdentityUser> SignInManager
 <!DOCTYPE html>
 <html lang="en">
@@ -30,9 +31,22 @@
                         </li>
                         @if(SignInManager.IsSignedIn(User))
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Movies" asp-action="Index">Movies</a>
-                            </li>
+                            if (User.IsInRole(AppRoles.Admin))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Movies" asp-action="Index">Movies</a>
+                                </li>
+
+                             
+
+                            }
+
+                            if (User.IsInRole(AppRoles.Member) || User.IsInRole(AppRoles.Member))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Members" asp-action="Index">Members</a>
+                                </li>
+                            }
                         }
 
                     </ul>

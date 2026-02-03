@@ -53,6 +53,25 @@ namespace oop_epita_mvc_with_id_20260203.Data
                     }
                 }
 
+                string memberUserEmail = "member@movies.com";
+                string memberPassword = "Letmein01*";
+                string memberUserName = "member@movies.com";
+
+                if (await userManager.FindByEmailAsync(memberUserEmail) == null)
+                {
+                    var memberUser = new IdentityUser
+                    {
+                        UserName = memberUserName,
+                        Email = memberUserEmail,
+                        EmailConfirmed = true
+                    };
+                    var result = await userManager.CreateAsync(memberUser, memberPassword);
+                    if (result.Succeeded)
+                    {
+                        await userManager.AddToRoleAsync(memberUser, AppRoles.Member);
+                    }
+                }
+
             }
         }
     }
