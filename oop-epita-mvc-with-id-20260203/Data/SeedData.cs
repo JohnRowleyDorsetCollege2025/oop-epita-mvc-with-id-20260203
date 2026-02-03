@@ -34,6 +34,25 @@ namespace oop_epita_mvc_with_id_20260203.Data
                     }
                 }
 
+                string adminUserEmail = "admin@movies.com";
+                string adminPassword = "Letmein01*";
+                string adminUserName = "admin@movies.com";
+
+                if (await userManager.FindByEmailAsync(adminUserEmail) == null)
+                {
+                    var adminUser = new IdentityUser
+                    {
+                        UserName = adminUserName,
+                        Email = adminUserEmail,
+                        EmailConfirmed = true
+                    };
+                    var result = await userManager.CreateAsync(adminUser, adminPassword);
+                    if (result.Succeeded)
+                    {
+                        await userManager.AddToRoleAsync(adminUser, MovieRoles.Admin);
+                    }
+                }
+
             }
         }
     }
