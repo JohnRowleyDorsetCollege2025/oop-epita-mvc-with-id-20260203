@@ -1,0 +1,40 @@
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace oop_epita_mvc_with_id_20260203.Data
+{
+    public static class AppRoles
+    {
+
+        public const string Admin = "Admin";
+        public const string Member = "Member";
+    }
+
+    public static class SeedData
+    {
+        public static async Task Initialize(IServiceProvider serviceProvider)
+        {
+            using (var scope = serviceProvider.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                var context = services.GetRequiredService<ApplicationDbContext>();
+                var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+                var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
+
+                var roles = new List<IdentityRole>
+            {
+                new IdentityRole { Name = AppRoles.Admin },
+                new IdentityRole { Name = AppRoles.Member }
+            };
+
+                foreach (var role in roles)
+                {
+                    if (!await roleManager.RoleExistsAsync(role.Name))
+                    {
+                        await roleManager.CreateAsync(new IdentityRole(role.Name));
+                    }
+                }
+
+            }
+        }
+    }
+}
